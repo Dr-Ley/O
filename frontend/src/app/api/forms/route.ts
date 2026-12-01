@@ -4,7 +4,7 @@ import { getSupabase, isMissingSchema } from "@/lib/supabase/server";
 
 export const runtime = "nodejs";
 
-const recipient = "bradleyouko911@gmail.com";
+const recipient = "info@africahomeadventure.com";
 
 const subjects: Record<string, string> = {
   contact: "New contact message",

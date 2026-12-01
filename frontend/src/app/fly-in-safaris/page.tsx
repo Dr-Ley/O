@@ -5,15 +5,17 @@ import { PageHero } from "@/components/shared/PageHero";
 import { Container } from "@/components/shared/Container";
 import { SectionHeading } from "@/components/shared/SectionHeading";
 import { ButtonLink } from "@/components/shared/ButtonLink";
+import { FlightCostsTable } from "@/components/flights/FlightCostsTable";
+import { FlightsMonthSection } from "@/components/flights/FlightsMonthSection";
 import { ItineraryTimeline } from "@/components/safari/ItineraryTimeline";
 import { loadPackage } from "@/lib/safari/catalog";
 import { flyInFaqs } from "@/data/site-content";
 import { pageMeta } from "@/lib/metadata";
 
 export const metadata = pageMeta({
-  title: "Kenya Fly-in Safaris",
+  title: "Kenya Fly-in Safaris and Flight Costs to Nairobi",
   description:
-    "Fly from Nairobi Wilson to Maasai Mara and Amboseli airstrips, with ground transfers and a private game-drive vehicle. Luggage rules follow the airline.",
+    "Book a Maasai Mara or Amboseli fly-in safari from Nairobi Wilson, or enquire about flights to Kenya. Typical round-trip flight costs to Nairobi, by month, in US dollars.",
   path: "/fly-in-safaris",
   image: "/images/safari/aircraft.jpg",
 });
@@ -60,6 +62,28 @@ export default async function FlyInPage() {
               <p className="mt-2 text-sm leading-relaxed text-charcoal/75">{text}</p>
             </article>
           ))}
+        </section>
+        <FlightsMonthSection />
+        <section className="grid gap-8 lg:grid-cols-2 lg:items-start" aria-labelledby="safari-flight-costs">
+          <div>
+            <SectionHeading
+              eyebrow="Budget planning"
+              title="Typical round-trip flight costs to Kenya for a safari"
+              description="These ranges are in US dollars and move with the season, the airline, and how far ahead you book. Book 3–6 months ahead for the best rates, especially in peak safari season from July to October. We can line the flights up with your Maasai Mara or Amboseli dates."
+            />
+          </div>
+          <div>
+            <h3 id="safari-flight-costs" className="sr-only">
+              Flight costs to Nairobi for a Kenya safari
+            </h3>
+            <FlightCostsTable />
+            <div className="mt-5 flex flex-wrap gap-3">
+              <ButtonLink href="/plan-safari">Enquire about flights</ButtonLink>
+              <ButtonLink href="/safaris" variant="outlineDark">
+                Browse safaris
+              </ButtonLink>
+            </div>
+          </div>
         </section>
         {sample ? (
           <section>

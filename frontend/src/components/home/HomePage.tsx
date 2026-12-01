@@ -5,7 +5,7 @@ import { ButtonLink } from "@/components/shared/ButtonLink";
 import { Container } from "@/components/shared/Container";
 import { SectionHeading } from "@/components/shared/SectionHeading";
 import { SafariPackageCard } from "@/components/safari/SafariPackageCard";
-import { homeDestinations } from "@/data/destinations";
+import { destinationHref, homeDestinations } from "@/data/destinations";
 import type { SafariPackage } from "@/types";
 import { trustStats, whyTravel } from "@/data/site-content";
 import { SITE, WHATSAPP_GENERAL } from "@/lib/constants";
@@ -27,7 +27,7 @@ export function HomePage({ packages }: { packages: SafariPackage[] }) {
     <>
       <section className="relative min-h-[88vh] overflow-hidden text-white">
         <Image
-          src="/images/safari/hero-mara.jpg"
+          src="/images/hero/main_hero.png"
           alt=""
           fill
           priority
@@ -41,7 +41,7 @@ export function HomePage({ packages }: { packages: SafariPackage[] }) {
           loop
           playsInline
           preload="auto"
-          poster="/images/safari/hero-mara.jpg"
+          poster="/images/hero/main_hero.png"
           aria-hidden="true"
         >
           <source src="/videos/hero.mp4" type="video/mp4" />
@@ -59,7 +59,7 @@ export function HomePage({ packages }: { packages: SafariPackage[] }) {
             <ButtonLink href="/safaris" variant="light">Explore Safaris</ButtonLink>
             <ButtonLink href="/plan-safari" variant="outline">Plan a Custom Safari</ButtonLink>
           </div>
-          <p className="mt-10 text-sm text-white/80">Maasai Mara National Reserve, Kenya</p>
+          {/* <p className="mt-10 text-sm text-white/80">Maasai Mara National Reserve, Kenya</p> */}
         </Container>
       </section>
 
@@ -78,12 +78,14 @@ export function HomePage({ packages }: { packages: SafariPackage[] }) {
         title="Explore Kenya"
         text="From the Mara’s big cats to Diani’s white sands, below are hand-picked destinations crafted around you."
         country="Kenya"
+        packages={packages}
       />
       <DestinationBand
         title="Explore Tanzania"
-        text="The Serengeti’s great herds, the Ngorongoro Crater and the spice islands of Zanzibar."
+        text="The Serengeti’s great herds and the Ngorongoro Crater."
         country="Tanzania"
         tone="white"
+        packages={packages}
       />
 
       <section className="bg-[#f3efe4] py-16 md:py-20">
@@ -206,7 +208,7 @@ export function HomePage({ packages }: { packages: SafariPackage[] }) {
 
       <section className="relative min-h-[88vh] text-white">
       <Image
-          src="/images/wildlife/leo-silhoettejpg.jpg"
+          src="/images/wildlife/leo_silhoettejpg.jpg"
           alt=""
           fill
           priority
@@ -243,14 +245,17 @@ function DestinationBand({
   title,
   text,
   country,
+  packages,
   tone = "cream",
 }: {
   title: string;
   text: string;
   country: "Kenya" | "Tanzania";
+  packages: SafariPackage[];
   tone?: "cream" | "white";
 }) {
-  const items = homeDestinations(country);
+  const items = homeDestinations(country, packages);
+  if (items.length === 0) return null;
   return (
     <section className={tone === "white" ? "bg-white py-16" : "bg-cream py-16"}>
       <Container>
@@ -267,7 +272,7 @@ function DestinationBand({
               <div className="flex flex-1 flex-col p-5">
                 <h3 className="font-display text-3xl">{destination.name}</h3>
                 <p className="mt-2 text-sm leading-relaxed text-charcoal/70">{destination.cardText}</p>
-                <Link href={destination.href} className="mt-auto pt-8 text-sm font-medium text-forest">Discover →</Link>
+                <Link href={destinationHref(destination)} className="mt-auto pt-8 text-sm font-medium text-forest">Discover →</Link>
               </div>
             </article>
           ))}

@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { destinationHref } from "@/data/destinations";
 import type { Destination } from "@/types";
 
 export function DestinationCard({ destination }: { destination: Destination }) {
@@ -23,7 +24,7 @@ export function DestinationCard({ destination }: { destination: Destination }) {
         <h3 className="font-display text-3xl text-charcoal">{destination.name}</h3>
         <p className="mt-2 text-sm leading-relaxed text-charcoal/70">{destination.cardText}</p>
         <p className="mt-3 text-xs tracking-wide text-gold uppercase">{destination.bestTravelPeriod.split(".")[0]}</p>
-        <Link href={destination.href} className="mt-auto pt-8 text-sm font-medium text-forest">
+        <Link href={destinationHref(destination)} className="mt-auto pt-8 text-sm font-medium text-forest">
           Discover →
         </Link>
       </div>

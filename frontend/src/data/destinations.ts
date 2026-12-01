@@ -36,7 +36,7 @@ export const destinations: Destination[] = [
     wildlife: ["Elephant", "Giraffe", "Hyena", "Hippo", "Wildebeest"],
     bestTravelPeriod:
       "June to October, and January to February, when the skies are more often clear enough for Kilimanjaro views.",
-    href: "/safaris",
+    href: "/safaris?destination=Amboseli",
     homeOrder: 2,
     coordinates: { lat: -2.653, lng: 37.261 },
   },
@@ -89,7 +89,7 @@ export const destinations: Destination[] = [
     wildlife: ["Flamingo", "White rhino", "Black rhino", "Rothschild giraffe", "Lion"],
     bestTravelPeriod:
       "Flamingo numbers move with water levels. Wildlife viewing in the park is possible year-round, with drier months from June to October often easier on the tracks.",
-    href: "/safaris",
+    href: "/safaris?destination=Lake%20Nakuru",
     homeOrder: 3,
     coordinates: { lat: -0.366, lng: 36.083 },
   },
@@ -142,7 +142,7 @@ export const destinations: Destination[] = [
     wildlife: ["Coastal forest colobus", "Reef fish", "Migratory whales in season offshore"],
     bestTravelPeriod:
       "July to October and December to March are the usual beach windows. The long rains around April and May are less settled.",
-    href: "/kenya-diani-beach",
+    href: "/safaris?destination=Diani%20Beach",
     homeOrder: 4,
     coordinates: { lat: -4.28, lng: 39.595 },
   },
@@ -161,7 +161,7 @@ export const destinations: Destination[] = [
     wildlife: ["Wildebeest", "Zebra", "Lion", "Cheetah", "Elephant", "Hyena"],
     bestTravelPeriod:
       "December to March on the southern plains for calving. June to October for the western corridor and northern river crossings. Resident wildlife is present year-round in the centre.",
-    href: "/safaris",
+    href: "/safaris?destination=Serengeti",
     homeOrder: 1,
     coordinates: { lat: -2.333, lng: 34.833 },
   },
@@ -179,7 +179,7 @@ export const destinations: Destination[] = [
     highlights: ["Crater floor", "Rim viewpoints", "Black rhino habitat", "Hippo pools"],
     wildlife: ["Black rhino", "Lion", "Elephant", "Flamingo", "Hippo", "Buffalo"],
     bestTravelPeriod: "June to October for drier tracks. The crater holds wildlife throughout the year.",
-    href: "/safaris",
+    href: "/safaris?destination=Ngorongoro%20Crater",
     homeOrder: 2,
     coordinates: { lat: -3.174, lng: 35.585 },
   },
@@ -228,8 +228,23 @@ export function destinationsByCountry(country: Destination["country"]) {
   return destinations.filter((destination) => destination.country === country);
 }
 
-export function homeDestinations(country: Destination["country"]) {
+export function destinationHasTours(destination: Destination, packages: { destinations: string[] }[]) {
+  return packages.some((item) => item.destinations.includes(destination.name));
+}
+
+/** Maasai Mara keeps its own page. Every other destination opens the safari list filtered to that place. */
+export function destinationHref(destination: Destination) {
+  if (destination.slug === "maasai-mara") return "/maasai-mara";
+  return `/safaris?destination=${encodeURIComponent(destination.name)}`;
+}
+
+export function destinationsWithTours(packages: { destinations: string[] }[]) {
+  return destinations.filter((destination) => destinationHasTours(destination, packages));
+}
+
+export function homeDestinations(country: Destination["country"], packages?: { destinations: string[] }[]) {
   return destinations
     .filter((destination) => destination.country === country && destination.homeOrder)
+    .filter((destination) => (packages ? destinationHasTours(destination, packages) : true))
     .sort((a, b) => (a.homeOrder ?? 0) - (b.homeOrder ?? 0));
 }

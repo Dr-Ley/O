@@ -1,25 +1,26 @@
 "use client";
 
 import { useMemo, useState, useEffect } from "react";
-import { destinations } from "@/data/destinations";
+import { destinationsWithTours } from "@/data/destinations";
 import { DestinationCard } from "@/components/destinations/DestinationCard";
-import type { Destination } from "@/types";
+import type { Destination, SafariPackage } from "@/types";
 
 const wildlifeFilters = ["All wildlife", "Lion", "Elephant", "Rhino", "Flamingo", "Beach", "Migration"];
 
-export function DestinationExplorer() {
+export function DestinationExplorer({ packages }: { packages: SafariPackage[] }) {
   const [country, setCountry] = useState<Destination["country"]>("Kenya");
   const [query, setQuery] = useState("");
   const [wildlife, setWildlife] = useState("All wildlife");
+  const available = useMemo(() => destinationsWithTours(packages), [packages]);
 
   useEffect(() => {
     const slug = window.location.hash.replace("#", "");
-    const match = destinations.find((item) => item.slug === slug);
+    const match = available.find((item) => item.slug === slug);
     if (match) setCountry(match.country);
-  }, []);
+  }, [available]);
 
   const results = useMemo(() => {
-    return destinations.filter((destination) => {
+    return available.filter((destination) => {
       if (destination.country !== country) return false;
       const haystack = `${destination.name} ${destination.description} ${destination.wildlife.join(" ")} ${destination.highlights.join(" ")}`.toLowerCase();
       if (query && !haystack.includes(query.toLowerCase())) return false;
@@ -28,7 +29,7 @@ export function DestinationExplorer() {
       if (wildlife === "Beach") return haystack.includes("beach") || haystack.includes("reef") || haystack.includes("dhow");
       return destination.wildlife.some((item) => item.toLowerCase().includes(wildlife.toLowerCase()));
     });
-  }, [country, query, wildlife]);
+  }, [available, country, query, wildlife]);
 
   return (
     <div>

@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import type { SafariPackage } from "@/types";
 import { SafariPackageCard } from "@/components/safari/SafariPackageCard";
@@ -9,7 +9,12 @@ const durations = ["Any duration", "3–5 days", "6–8 days"];
 
 export function SafariFilters({ packages }: { packages: SafariPackage[] }) {
   const params = useSearchParams();
-  const [destination, setDestination] = useState("Any destination");
+  const requestedDestination = params.get("destination");
+  const [destination, setDestination] = useState(() =>
+    requestedDestination && packages.some((item) => item.destinations.includes(requestedDestination))
+      ? requestedDestination
+      : "Any destination",
+  );
   const [duration, setDuration] = useState("Any duration");
   const [accommodation, setAccommodation] = useState("Any accommodation");
   const [safariType, setSafariType] = useState(params.get("type") ?? "Any type");
@@ -19,6 +24,12 @@ export function SafariFilters({ packages }: { packages: SafariPackage[] }) {
     () => ["Any destination", ...Array.from(new Set(packages.flatMap((item) => item.destinations)))],
     [packages],
   );
+
+  useEffect(() => {
+    if (requestedDestination && destinationOptions.includes(requestedDestination)) {
+      setDestination(requestedDestination);
+    }
+  }, [requestedDestination, destinationOptions]);
   const accommodationOptions = ["Any accommodation", ...Array.from(new Set(packages.map((item) => item.accommodation)))];
   const typeOptions = ["Any type", ...Array.from(new Set(packages.map((item) => item.safariType)))];
 

@@ -3,6 +3,7 @@ import type { ReactNode } from "react";
 import { Cormorant_Garamond, Inter } from "next/font/google";
 import { Footer } from "@/components/layout/Footer";
 import { Header } from "@/components/layout/Header";
+import { PartnerLogos } from "@/components/layout/PartnerLogos";
 import { SiteChrome } from "@/components/layout/SiteChrome";
 import { WhatsAppButton } from "@/components/layout/WhatsAppButton";
 import { JsonLd } from "@/components/shared/JsonLd";
@@ -60,6 +61,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         </SiteChrome>
         <main id="main">{children}</main>
         <SiteChrome>
+          <PartnerLogos />
           <Footer />
           <WhatsAppButton />
         </SiteChrome>

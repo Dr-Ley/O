@@ -88,3 +88,33 @@ h3,
   background: #183c2b;
   color: #faf8f2;
 }
+
+.partner-logo-marquee {
+  animation: partner-logo-scroll 28s linear infinite;
+}
+
+.partner-logo-marquee:hover {
+  animation-play-state: paused;
+}
+
+@keyframes partner-logo-scroll {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .partner-logo-marquee {
+    width: 100%;
+    flex-wrap: wrap;
+    justify-content: center;
+    animation: none;
+  }
+
+  .partner-logo-marquee-clone {
+    display: none;
+  }
+}

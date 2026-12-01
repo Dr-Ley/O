@@ -22,6 +22,22 @@ const nextConfig: NextConfig = {
       { source: "/safaris/kenya-safari-diani-beach", destination: "/safaris/8-day-nakuru-mara-diani-beach-safari", permanent: true },
       { source: "/safaris/kenya-fly-in-safari", destination: "/fly-in-safaris", permanent: true },
       { source: "/safaris/kenya-photography-safari", destination: "/photography-safaris", permanent: true },
+      { source: "/flights", destination: "/fly-in-safaris", permanent: true },
+      { source: "/tours", destination: "/safaris", permanent: true },
+      { source: "/beach-holidays", destination: "/kenya-diani-beach", permanent: true },
+      { source: "/balloon-safaris", destination: "/safaris/4-day-maasai-mara-safari-nairobi", permanent: true },
+      {
+        source: "/booking",
+        has: [
+          {
+            type: "query",
+            key: "tour",
+            value: "5-day-lake-nakuru-lake-naivasha-masai-mara-mid-comfort-safari",
+          },
+        ],
+        destination: "/safaris/5-day-lake-nakuru-naivasha-maasai-mara",
+        permanent: true,
+      },
     ];
   },
 };

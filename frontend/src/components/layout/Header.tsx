@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import { Menu, X, ChevronDown } from "lucide-react";
 import { LogoMark } from "@/components/layout/Logo";
@@ -10,17 +10,29 @@ import { cn } from "@/lib/utils";
 export function Header() {
   const [open, setOpen] = useState(false);
   const [menu, setMenu] = useState<"destinations" | "experiences" | null>(null);
+  const [atTop, setAtTop] = useState(true);
+
+  useEffect(() => {
+    const onScroll = () => setAtTop(window.scrollY < 8);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
   const kenya = destinationLinks.filter((link) =>
-    ["Maasai Mara", "Amboseli", "Tsavo East", "Tsavo West", "Lake Nakuru", "Samburu", "Laikipia", "Diani Beach"].includes(
-      link.label,
-    ),
+    ["Maasai Mara", "Amboseli", "Lake Nakuru", "Diani Beach"].includes(link.label),
   );
-  const tanzania = destinationLinks.filter((link) =>
-    ["Serengeti", "Ngorongoro", "Tarangire", "Zanzibar"].includes(link.label),
-  );
+  const tanzania = destinationLinks.filter((link) => ["Serengeti", "Ngorongoro"].includes(link.label));
 
   return (
-    <header className="sticky top-0 z-40 border-b border-sand/80 bg-white">
+    <div className="sticky top-0 z-40">
+      <div className={cn("hidden overflow-hidden bg-forest transition-[max-height] duration-300 lg:block", atTop ? "max-h-9" : "max-h-0")}>
+        <div className="mx-auto flex h-9 max-w-6xl items-center justify-end px-5 md:px-8">
+          <Link href="/vehicle-hire" className="text-sm text-cream hover:text-gold">
+            Vehicle Hire
+          </Link>
+        </div>
+      </div>
+      <header className="border-b border-sand/80 bg-white">
       <div className="mx-auto flex h-[76px] max-w-6xl items-center justify-between gap-4 px-5 md:px-8">
         <Link href="/" className="flex items-center gap-3" onClick={() => setOpen(false)}>
           <LogoMark width={122} height={42} />
@@ -86,7 +98,7 @@ export function Header() {
             onMouseLeave={() => setMenu(null)}
           >
             <Link href="/safaris" className="inline-flex items-center gap-1 text-sm text-charcoal hover:text-forest" onClick={() => setMenu(null)}>
-              Safari Experiences <ChevronDown className="h-3.5 w-3.5" aria-hidden="true" />
+              Safaris <ChevronDown className="h-3.5 w-3.5" aria-hidden="true" />
             </Link>
             <div className={`${menu === "experiences" ? "visible opacity-100" : "invisible pointer-events-none opacity-0"} absolute top-full left-0 z-50 w-64 pt-4 transition`}>
               <ul className="rounded-xl border border-sand bg-white p-4 shadow-lg">
@@ -101,7 +113,7 @@ export function Header() {
             </div>
           </div>
 
-          {primaryNav.filter((item) => !isNavGroup(item)).map((item) => (
+          {primaryNav.filter((item) => !isNavGroup(item) && item.href !== "/vehicle-hire").map((item) => (
             <Link key={item.href} href={item.href} className="text-sm text-charcoal hover:text-forest">
               {item.label}
             </Link>
@@ -141,7 +153,7 @@ export function Header() {
               </ul>
             </details>
             <details className="rounded-lg border border-sand bg-white p-3">
-              <summary className="cursor-pointer font-medium">Safari Experiences</summary>
+              <summary className="cursor-pointer font-medium">Safaris</summary>
               <ul className="mt-3 space-y-2">
                 {experienceLinks.map((link) => (
                   <li key={link.href}>
@@ -173,5 +185,6 @@ export function Header() {
         </div>
       ) : null}
     </header>
+    </div>
   );
 }

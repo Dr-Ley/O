@@ -3,17 +3,11 @@ import type { NavGroup, NavLink } from "@/types";
 export const destinationLinks: NavLink[] = [
   { label: "All destinations", href: "/destinations" },
   { label: "Maasai Mara", href: "/maasai-mara" },
-  { label: "Amboseli", href: "/destinations#amboseli" },
-  { label: "Tsavo East", href: "/destinations#tsavo-east" },
-  { label: "Tsavo West", href: "/destinations#tsavo-west" },
-  { label: "Lake Nakuru", href: "/destinations#lake-nakuru" },
-  { label: "Samburu", href: "/destinations#samburu" },
-  { label: "Laikipia", href: "/destinations#laikipia" },
-  { label: "Diani Beach", href: "/kenya-diani-beach" },
-  { label: "Serengeti", href: "/destinations#serengeti" },
-  { label: "Ngorongoro", href: "/destinations#ngorongoro" },
-  { label: "Tarangire", href: "/destinations#tarangire" },
-  { label: "Zanzibar", href: "/destinations#zanzibar" },
+  { label: "Amboseli", href: "/safaris?destination=Amboseli" },
+  { label: "Lake Nakuru", href: "/safaris?destination=Lake%20Nakuru" },
+  { label: "Diani Beach", href: "/safaris?destination=Diani%20Beach" },
+  { label: "Serengeti", href: "/safaris?destination=Serengeti" },
+  { label: "Ngorongoro", href: "/safaris?destination=Ngorongoro%20Crater" },
 ];
 
 export const experienceLinks: NavLink[] = [
@@ -47,7 +41,7 @@ export const footerExperienceLinks: NavLink[] = [
 
 export const primaryNav: Array<NavGroup | NavLink> = [
   { label: "Destinations", href: "/destinations", links: destinationLinks },
-  { label: "Safari Experiences", href: "/safaris", links: experienceLinks },
+  { label: "Safaris", href: "/safaris", links: experienceLinks },
   { label: "Vehicle Hire", href: "/vehicle-hire" },
   { label: "About Us", href: "/about" },
   { label: "Contact", href: "/contact" },

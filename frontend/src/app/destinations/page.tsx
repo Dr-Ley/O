@@ -5,14 +5,14 @@ import { Breadcrumbs } from "@/components/shared/Breadcrumbs";
 import { Container } from "@/components/shared/Container";
 import { PageHero } from "@/components/shared/PageHero";
 import { SectionHeading } from "@/components/shared/SectionHeading";
-import { destinations } from "@/data/destinations";
+import { destinationsWithTours } from "@/data/destinations";
 import { loadSafariCatalog } from "@/lib/safari/catalog";
 import { pageMeta } from "@/lib/metadata";
 
 export const metadata = pageMeta({
   title: "Kenya and Tanzania Safari Destinations",
   description:
-    "Explore Maasai Mara, Amboseli, Tsavo, Lake Nakuru, Samburu, Laikipia, Serengeti, Ngorongoro, Tarangire, Zanzibar and Diani Beach.",
+    "Explore Maasai Mara, Amboseli, Lake Nakuru, Diani Beach, Serengeti and Ngorongoro — the destinations our safari itineraries visit.",
   path: "/destinations",
 });
 
@@ -23,7 +23,7 @@ export default async function DestinationsPage() {
       <PageHero
         eyebrow="Kenya & Tanzania"
         title="Where the safari takes you."
-        text="Twelve places we actually plan around — national reserves, a crater, a dry-country river and two coasts."
+        text="The parks and coasts our itineraries actually visit — reserves, a crater and the Indian Ocean."
         image="/images/wildlife/zebras.png"
         alt="Sunset over the Maasai Mara"
       />
@@ -31,13 +31,13 @@ export default async function DestinationsPage() {
         <Breadcrumbs items={[{ label: "Home", href: "/" }, { label: "Destinations" }]} />
         <div className="mt-8">
           <Suspense fallback={<p>Loading destinations…</p>}>
-            <DestinationExplorer />
+            <DestinationExplorer packages={packages} />
           </Suspense>
         </div>
         <section className="mt-16">
           <SectionHeading title="Best time, in brief" description="Seasons move the wildlife. These are planning windows, not guarantees of a particular sighting." />
           <div className="mt-6 grid gap-4 md:grid-cols-2">
-            {destinations.map((destination) => (
+            {destinationsWithTours(packages).map((destination) => (
               <article key={destination.id} className="rounded-xl border border-sand bg-white p-5">
                 <h2 className="font-display text-2xl">{destination.name}</h2>
                 <p className="mt-2 text-sm leading-relaxed text-charcoal/75">{destination.bestTravelPeriod}</p>
