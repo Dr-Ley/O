@@ -26,7 +26,6 @@ export default async function PhotographyPage() {
   return (
     <>
       <PageHero
-        eyebrow="Photography"
         title="Light, subjects and a vehicle that will wait."
         text="Maasai Mara cats, Amboseli elephants and Samburu’s dry-country species, photographed from a private 4x4."
         image="/images/safari/yassine-khalfalli-adsQ9d_Cx0c-unsplash.jpg"

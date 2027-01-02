@@ -1,0 +1,10 @@
+-- Backup checklist before applying migrations.
+-- Run from a trusted machine. Do not commit dump files.
+--
+-- pg_dump --data-only --table=public.safari_packages ...
+-- Also export form tables, admin tables, and storage object listings.
+--
+-- After each migration:
+-- 1. Recheck RLS on safari_packages, enquiries, accommodation_private_rates, quotations.
+-- 2. Confirm anon cannot select accommodation_private_rates, quotations, or enquiries.
+-- 3. Confirm public pages still read safari_packages.

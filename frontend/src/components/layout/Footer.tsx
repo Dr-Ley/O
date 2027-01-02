@@ -20,7 +20,7 @@ export function Footer() {
       return;
     }
     try {
-      await sendEnquiry("newsletter", { email });
+      await sendEnquiry("newsletter", { email, marketingConsent: true, website: "" });
       setMessage("Thank you. You are on the list.");
       setEmail("");
     } catch (error) {

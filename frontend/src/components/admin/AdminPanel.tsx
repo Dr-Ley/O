@@ -1,8 +1,10 @@
 "use client";
 
 import { FormEvent, useEffect, useState } from "react";
+import { AdminDesk } from "@/components/admin/AdminDesk";
 import { SafariEditor } from "@/components/admin/SafariEditor";
 import { blankPackage, forEditing, preparePackage } from "@/lib/admin/package";
+import { isPublicPackage } from "@/lib/safari/status";
 import type { SafariPackage } from "@/types";
 
 type SessionState = {
@@ -134,6 +136,23 @@ export function AdminPanel() {
     }
   }
 
+  async function toggle(safariPackage: SafariPackage) {
+    const next = { ...safariPackage, status: isPublicPackage(safariPackage) ? "draft" : "active" } as SafariPackage;
+    const { response, payload } = await readJson(
+      await fetch("/api/admin/safaris", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ package: next }),
+      }),
+    );
+    if (!response.ok) {
+      setMessage(payload.message ?? "Visibility could not be updated.");
+      return;
+    }
+    setMessage(next.status === "active" ? "Safari enabled." : "Safari disabled.");
+    await refreshList();
+  }
+
   async function remove(safariPackage: SafariPackage) {
     if (!window.confirm(`Delete ${safariPackage.title}?`)) return;
     const { response, payload } = await readJson(await fetch(`/api/admin/safaris/${encodeURIComponent(safariPackage.id)}`, { method: "DELETE" }));
@@ -153,8 +172,7 @@ export function AdminPanel() {
   if (!session.signedIn) {
     return (
       <div className="mx-auto flex min-h-screen max-w-md flex-col justify-center px-4 py-16">
-        <p className="text-xs tracking-[0.2em] text-gold uppercase">African Home Adventure</p>
-        <h1 className="mt-2 font-display text-5xl">{session.hasAccount ? "Admin sign in" : "Create the admin account"}</h1>
+        <h1 className="font-display text-5xl">{session.hasAccount ? "Admin sign in" : "Create the admin account"}</h1>
         {session.setupRequired ? (
           <div className="mt-6 rounded-xl bg-white p-5 text-sm leading-relaxed">
             <p>{session.message}</p>
@@ -211,10 +229,20 @@ export function AdminPanel() {
     <div className="mx-auto min-h-screen max-w-6xl px-4 py-8">
       <div className="flex items-center justify-between gap-4">
         <h1 className="font-display text-4xl">Admin</h1>
-        <button type="button" className="text-sm text-forest underline" onClick={() => void signOut()}>
-          Sign out
-        </button>
+        <div className="flex items-center gap-4">
+          <a href="/admin/accommodations" className="text-sm text-forest underline">
+            Accommodations
+          </a>
+          <a href="/admin/destinations" className="text-sm text-forest underline">
+            Destinations
+          </a>
+          <button type="button" className="text-sm text-forest underline" onClick={() => void signOut()}>
+            Sign out
+          </button>
+        </div>
       </div>
+
+      <AdminDesk />
 
       <section className="mt-8 rounded-xl border border-sand bg-white">
         <div className="flex items-center justify-between gap-4 border-b border-sand px-4 py-4">
@@ -230,10 +258,19 @@ export function AdminPanel() {
               <div className="min-w-0">
                 <p className="truncate font-medium">{safariPackage.title}</p>
                 <p className="text-sm text-charcoal/60">
-                  {safariPackage.duration} days · {safariPackage.destinations.join(", ")}
+                  {safariPackage.duration} days · {safariPackage.destinations.join(", ")} · {isPublicPackage(safariPackage) ? "Enabled" : "Disabled"}
                 </p>
               </div>
-              <div className="flex shrink-0 gap-3">
+              <div className="flex shrink-0 items-center gap-3">
+                <button
+                  type="button"
+                  role="switch"
+                  aria-checked={isPublicPackage(safariPackage)}
+                  className={`rounded-full px-3 py-1 text-sm ${isPublicPackage(safariPackage) ? "bg-forest text-cream" : "bg-sand text-charcoal"}`}
+                  onClick={() => void toggle(safariPackage)}
+                >
+                  {isPublicPackage(safariPackage) ? "Enabled" : "Disabled"}
+                </button>
                 <button type="button" className="text-sm font-medium text-forest" onClick={() => openExisting(safariPackage)}>
                   Edit
                 </button>

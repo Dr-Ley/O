@@ -9,6 +9,9 @@ import {
   plannerStyles,
   plannerTransport,
 } from "@/data/site-content";
+import { EnquiryConsentFields } from "@/components/forms/EnquiryConsentFields";
+import { ResidencyToggle } from "@/components/forms/ResidencyToggle";
+import { enquiryMeta } from "@/lib/enquiry";
 import { sendEnquiry } from "@/lib/forms";
 import { plannerSchema, type PlannerValues } from "@/lib/validations";
 
@@ -31,6 +34,12 @@ const empty: PlannerValues = {
   country: "",
   phone: "",
   notes: "",
+  nationality: "",
+  residency: "international",
+  privacyAccepted: false,
+  marketingConsent: false,
+  whatsappConsent: false,
+  website: "",
 };
 
 export function CustomSafariForm() {
@@ -71,7 +80,7 @@ export function CustomSafariForm() {
             String(issue.path[0]),
           ),
         );
-        return contactIssue?.message ?? "Check the contact details.";
+        return parsed.error.issues[0]?.message ?? "Check the contact details.";
       }
     }
     return "";
@@ -91,7 +100,7 @@ export function CustomSafariForm() {
     }
     setSending(true);
     try {
-      await sendEnquiry("planner", parsed.data);
+      await sendEnquiry("planner", { ...parsed.data, ...enquiryMeta() });
       setDone(true);
     } catch (error) {
       setStepError(error instanceof Error ? error.message : "The request could not be sent.");
@@ -104,8 +113,7 @@ export function CustomSafariForm() {
     const data = form.getValues();
     return (
       <section data-testid="enquiry-confirmation" className="rounded-2xl border border-sand bg-white p-6 md:p-10">
-        <p className="text-xs tracking-[0.2em] text-gold uppercase">Request sent</p>
-        <h2 className="mt-3 font-display text-4xl md:text-5xl">Your custom safari request is with the desk.</h2>
+        <h2 className="text-3xl font-extrabold tracking-tight md:text-4xl">Your custom safari request is with the desk.</h2>
         <p className="mt-4 max-w-2xl leading-relaxed text-charcoal/75">
           African Home Adventure Safaris has received this request. We aim to respond within 2 hours. The summary below is what was sent.
         </p>
@@ -272,10 +280,29 @@ export function CustomSafariForm() {
               Phone or WhatsApp
               <input className="input input-bordered mt-1 w-full" {...form.register("phone")} />
             </label>
+            <label className="text-sm">
+              Nationality, if different from residence
+              <input className="input input-bordered mt-1 w-full" {...form.register("nationality")} />
+            </label>
+            <div className="text-sm">
+              <p>Rate type</p>
+              <div className="mt-1">
+                <ResidencyToggle
+                  value={values.residency}
+                  onChange={(residency) => form.setValue("residency", residency, { shouldDirty: true })}
+                />
+              </div>
+            </div>
             <label className="text-sm md:col-span-2">
               Additional requirements
               <textarea className="textarea textarea-bordered mt-1 w-full" rows={4} {...form.register("notes")} />
             </label>
+            <div className="md:col-span-2">
+              <EnquiryConsentFields
+                register={form.register}
+                privacyError={form.formState.errors.privacyAccepted?.message}
+              />
+            </div>
           </div>
         ) : null}
 

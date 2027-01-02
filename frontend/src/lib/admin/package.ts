@@ -1,7 +1,8 @@
 import type { AccommodationCategory, SafariCategory, SafariPackage, SafariType } from "@/types";
 import { coverImage, expandImages } from "@/lib/utils";
 
-export const safariTypes = ["Wildlife", "Combined", "Beach", "Fly-in", "Photography", "Luxury"] as const satisfies readonly SafariType[];
+export const safariTypes = ["Wildlife", "Combined", "Beach", "Fly-in", "Photography", "Luxury", "Climbing"] as const satisfies readonly SafariType[];
+export const safariStatuses = ["draft", "active", "seasonal", "enquiry-only", "archived"] as const;
 export const groupStyles = ["Private", "Group", "Private or group"] as const;
 export const accommodations = [
   "Budget camping",
@@ -35,6 +36,7 @@ export function blankPackage(): SafariPackage {
     title: "New safari",
     duration: 3,
     destinations: ["Maasai Mara"],
+    status: "draft",
     countryLabel: "Kenya",
     category: "Wildlife safari",
     safariType: "Wildlife",

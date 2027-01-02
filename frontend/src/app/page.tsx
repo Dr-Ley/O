@@ -1,4 +1,5 @@
 import { HomePage } from "@/components/home/HomePage";
+import { loadDestinationCatalog } from "@/lib/destinations/catalog";
 import { loadSafariCatalog } from "@/lib/safari/catalog";
 import { pageMeta } from "@/lib/metadata";
 
@@ -12,5 +13,6 @@ export const metadata = pageMeta({
 
 export default async function Page() {
   const packages = await loadSafariCatalog();
-  return <HomePage packages={packages} />;
+  const destinations = await loadDestinationCatalog();
+  return <HomePage packages={packages} destinations={destinations} />;
 }

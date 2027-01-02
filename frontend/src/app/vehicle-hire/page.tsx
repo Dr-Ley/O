@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { EnquiryPageGrid } from "@/components/booking/EnquiryPageGrid";
 import { VehicleEnquiryForm } from "@/components/forms/LocalForms";
 import { MobileStickyCTA } from "@/components/layout/MobileStickyCTA";
 import { FAQAccordion } from "@/components/shared/FAQAccordion";
@@ -53,17 +54,23 @@ export default function VehicleHirePage() {
     <>
       <JsonLd data={faq} />
       <PageHero
-        eyebrow="Kenya · Land Cruiser hire"
         title="Safari 4x4 Land Cruiser and Jeep Vehicle Hire."
         text="Affordable converted Toyota Land Cruisers, sent out with an experienced driver-guide. The vehicle stays with your party for game drives, park roads and the transfers in between."
         image="/images/vehicles/landcruiser1.png"
         alt="Safari Land Cruiser on an open road"
       />
-      <Container className="space-y-16 py-12 pb-28">
+      <Container className="py-12 pb-28">
+        <EnquiryPageGrid
+          sidebar={
+            <div className="rounded-2xl bg-white p-5 md:p-8">
+              <VehicleEnquiryForm />
+            </div>
+          }
+        >
+        <div className="space-y-16">
         <section className="grid items-center gap-8 lg:grid-cols-2">
           <div>
             <SectionHeading
-              eyebrow="Why this vehicle"
               title="A 4x4 built for the parks"
               description="These are converted Toyota Land Cruiser jeeps used for private safari hire. The higher stance, pop-up roof and extra space are the reasons guests choose them over a minivan."
             />
@@ -89,14 +96,13 @@ export default function VehicleHirePage() {
 
         <section className="grid gap-6 lg:grid-cols-[1.1fr_0.9fr]">
           <article className="rounded-2xl bg-forest p-6 text-cream md:p-8">
-            <p className="text-[11px] tracking-[0.22em] text-gold uppercase">Daily hire</p>
-            <h2 className="mt-3 font-display text-4xl md:text-5xl">US$250 a day</h2>
+            <h2 className="text-4xl font-extrabold tracking-tight md:text-5xl">US$250 a day</h2>
             <p className="mt-4 leading-relaxed text-cream/80">
               The day rate covers the vehicle, the driver, fuel, and park fees for the vehicle and the driver. It does not cover passenger park fees. Guests pay their own park entry, accommodation and meals. Accommodation and food can be booked with the hire.
             </p>
           </article>
           <article className="rounded-2xl border border-sand bg-white p-6 md:p-8">
-            <h2 className="font-display text-3xl">On the vehicle</h2>
+            <h2 className="text-3xl font-extrabold tracking-tight">On the vehicle</h2>
             <ul className="mt-4 grid gap-2 text-sm text-charcoal/80 sm:grid-cols-2">
               {specs.map((spec) => (
                 <li key={spec} className="rounded-lg bg-cream px-3 py-2">{spec}</li>
@@ -107,7 +113,6 @@ export default function VehicleHirePage() {
 
         <section className="max-w-3xl">
           <SectionHeading
-            eyebrow="Photography"
             title="Photo permits are a separate request"
             description="Photography and filming permits inside the parks are limited. They are not guaranteed with the vehicle, and the fee changes by park and by the kind of shoot. Ask when you enquire if stills or video are part of the trip."
           />
@@ -118,7 +123,7 @@ export default function VehicleHirePage() {
           <div className="mt-6 grid gap-4 md:grid-cols-2">
             {sampleRoutes.map((route) => (
               <article key={route.to} className="rounded-xl border border-sand bg-white p-5">
-                <h3 className="font-display text-2xl">{route.from} to {route.to}</h3>
+                <h3 className="text-xl font-extrabold tracking-tight">{route.from} to {route.to}</h3>
                 <p className="mt-2 text-sm leading-relaxed text-charcoal/75">{route.note}</p>
               </article>
             ))}
@@ -129,12 +134,9 @@ export default function VehicleHirePage() {
           <FAQAccordion items={vehicleFaqs} />
         </section>
 
-        <section className="grid gap-8 lg:grid-cols-[0.8fr_1fr]">
-          <SectionHeading title="Request a Safari Vehicle Quote" description="Tell us the route and the dates. A quote confirms whether a Land Cruiser and driver-guide are free. Sending the form does not hold the vehicle." />
-          <div className="rounded-2xl bg-white p-5 md:p-8">
-            <VehicleEnquiryForm />
-          </div>
-        </section>
+        <SectionHeading title="Request a Safari Vehicle Quote" description="Tell us the route and the dates. A quote confirms whether a Land Cruiser and driver-guide are free. Sending the form does not hold the vehicle." />
+        </div>
+        </EnquiryPageGrid>
       </Container>
       <MobileStickyCTA href="#vehicle-enquiry" label="Request a Safari Vehicle Quote" />
     </>

@@ -1,5 +1,5 @@
 import { PartnershipForm } from "@/components/forms/LocalForms";
-import { Container } from "@/components/shared/Container";
+import { CatalogHero, catalogFontClass } from "@/components/shared/CatalogHero";
 import { pageMeta } from "@/lib/metadata";
 
 export const metadata = pageMeta({
@@ -20,33 +20,35 @@ const services = [
 
 export default function PartnershipsPage() {
   return (
-    <div className="bg-white">
-      <Container className="py-14">
-        <p className="text-xs tracking-[0.22em] text-gold uppercase">Trade partners</p>
-        <h1 className="mt-3 max-w-4xl font-display text-5xl leading-tight md:text-6xl">
-          Your Local Safari Ground-Handling Partner in Kenya and Tanzania.
-        </h1>
-        <p className="mt-5 max-w-2xl text-lg text-charcoal/75">
+    <div className={`${catalogFontClass()} bg-white`}>
+      <CatalogHero
+        title="Your local safari ground-handling partner"
+        text="Vehicles, guides, beds and the hours between them, from a Nairobi and Arusha desk."
+        image="/images/vehicles/landcruiser1.png"
+        alt="Safari Land Cruiser on an open road"
+      />
+      <section className="mx-auto max-w-7xl px-4 py-10 md:px-6">
+        <p className="max-w-2xl text-lg text-charcoal/75">
           For tour operators who need a Nairobi and Arusha desk, not another consumer brochure. The work is vehicles, guides, beds and the hours between them.
         </p>
-        <div className="mt-12 grid gap-px bg-sand md:grid-cols-3">
+        <div className="mt-12 grid gap-3 md:grid-cols-3">
           {services.map(([title, text]) => (
-            <article key={title} className="bg-white p-6">
-              <h2 className="font-display text-3xl">{title}</h2>
+            <article key={title} className="rounded-2xl bg-charcoal/5 p-6">
+              <h2 className="text-2xl font-extrabold tracking-tight">{title}</h2>
               <p className="mt-3 text-sm leading-relaxed text-charcoal/75">{text}</p>
             </article>
           ))}
         </div>
-        <section className="mt-14 grid gap-10 border-t border-sand pt-10 lg:grid-cols-[0.8fr_1fr]">
+        <section className="mt-14 grid gap-10 border-t border-charcoal/10 pt-10 lg:grid-cols-[0.8fr_1fr]">
           <div>
-            <h2 className="font-display text-4xl">Discuss a Safari Partnership</h2>
+            <h2 className="text-3xl font-extrabold tracking-tight">Discuss a Safari Partnership</h2>
             <p className="mt-3 text-sm leading-relaxed text-charcoal/75">
               Tell us the season, the group size and whether you need Kenya, Tanzania or both. Sending the form does not open a trade account.
             </p>
           </div>
           <PartnershipForm />
         </section>
-      </Container>
+      </section>
     </div>
   );
 }

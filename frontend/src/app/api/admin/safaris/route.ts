@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { readSessionToken } from "@/lib/admin/session";
-import { safariPackages } from "@/data/safari-packages";
+import { seedSafariPackages as safariPackages } from "@/lib/safari/catalog";
 import { adminErrorResponse, assertSession, getSupabase, throwIfDbError } from "@/lib/supabase/server";
 import type { SafariPackage } from "@/types";
 
@@ -29,7 +29,9 @@ async function readPackages() {
     throwIfDbError(seeded.error);
     return (seeded.data ?? []).map((row) => row.package as SafariPackage);
   }
-  return (data ?? []).map((row) => row.package as SafariPackage);
+  const remote = (data ?? []).map((row) => row.package as SafariPackage);
+  const remoteSlugs = new Set(remote.map((item) => item.slug));
+  return [...remote, ...safariPackages.filter((item) => !remoteSlugs.has(item.slug))];
 }
 
 export async function GET() {

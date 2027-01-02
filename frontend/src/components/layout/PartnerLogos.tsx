@@ -15,7 +15,7 @@ export function PartnerLogos() {
   return (
     <div className="overflow-hidden border-b border-sand bg-white py-6 text-charcoal">
       <div className="mb-4 text-center">
-        <p className="text-2xl font-display font-bold tracking-widest text-forest/70 uppercase">Trusted Partners & Certifications</p>
+        <p className="text-2xl font-extrabold tracking-tight text-forest">Trusted Partners & Certifications</p>
       </div>
       <div className="partner-logo-marquee flex w-max items-center gap-14">
         {Array.from({ length: 2 }).flatMap((_, groupIndex) =>

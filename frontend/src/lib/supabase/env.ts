@@ -22,11 +22,12 @@ function readEnvFile(file: string, into: Record<string, string>) {
 }
 
 function envValue(name: string) {
-  if (process.env[name]) return process.env[name] as string;
   const fromFile: Record<string, string> = {};
   readEnvFile(path.join(process.cwd(), ".env.local"), fromFile);
   readEnvFile(path.join(process.cwd(), "..", ".env.local"), fromFile);
-  return fromFile[name] ?? "";
+  if (fromFile[name]) return fromFile[name];
+  if (process.env[name]) return process.env[name] as string;
+  return "";
 }
 
 export function resendConfig() {

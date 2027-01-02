@@ -4,6 +4,7 @@ export async function sendEnquiry(kind: string, fields: Record<string, unknown>)
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({ kind, fields }),
   });
-  const payload = (await response.json().catch(() => ({}))) as { message?: string };
+  const payload = (await response.json().catch(() => ({}))) as { message?: string; reference?: string; sent?: boolean };
   if (!response.ok) throw new Error(payload.message ?? "The form could not be sent.");
+  return payload;
 }

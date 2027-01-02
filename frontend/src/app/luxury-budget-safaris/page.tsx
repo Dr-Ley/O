@@ -16,7 +16,6 @@ export default function LuxuryBudgetPage() {
   return (
     <>
       <PageHero
-        eyebrow="How you travel"
         title="The same parks. A different way of staying."
         text="Budget camping, mid-range lodges, luxury tents and fly-in camps are uniquely different. The wildlife does not change category with the thread count."
         image="/images/accommodation/luxury-tent.jpg"
@@ -27,7 +26,7 @@ export default function LuxuryBudgetPage() {
           title="Four ways of staying"
           description="Whether you choose camping, a mid-range lodge, a luxury tent, or a fly-in camp, your selection defines your level of comfort and mode of transport, not the wildlife experience itself. Nightly rates are tailored and quoted specifically for your travel dates."
         />
-        <div className="overflow-x-auto">
+        <div className="min-w-0 max-w-full overflow-x-auto">
           <table className="w-full min-w-[720px] text-left text-sm">
             <caption className="sr-only">Safari style comparison</caption>
             <thead className="bg-forest text-cream">

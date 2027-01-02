@@ -46,8 +46,9 @@
   --color-cream: #faf8f2;
   --color-charcoal: #242824;
   --color-gold: #b99a5a;
-  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
-  --font-display: var(--font-cormorant), "Times New Roman", serif;
+  --font-sans: var(--font-bricolage), var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-bricolage), var(--font-inter), ui-sans-serif, sans-serif;
+  --font-hero: var(--font-cormorant), "Times New Roman", serif;
 }
 
 :root {
@@ -60,12 +61,8 @@
   --white: #ffffff;
 }
 
-html {
-  scroll-behavior: smooth;
-}
-
 body {
-  background: var(--cream);
+  background: var(--white);
   color: var(--charcoal);
   font-family: var(--font-sans);
 }
@@ -75,6 +72,14 @@ h2,
 h3,
 .font-display {
   font-family: var(--font-display);
+  font-weight: 800;
+  letter-spacing: -0.025em;
+}
+
+.font-hero {
+  font-family: var(--font-hero);
+  font-weight: 500;
+  letter-spacing: -0.025em;
 }
 
 .leaflet-container {
@@ -93,7 +98,8 @@ h3,
   animation: partner-logo-scroll 28s linear infinite;
 }
 
-.partner-logo-marquee:hover {
+.partner-logo-marquee:hover,
+.partner-logo-marquee:focus-within {
   animation-play-state: paused;
 }
 
@@ -103,6 +109,43 @@ h3,
   }
   to {
     transform: translateX(-50%);
+  }
+}
+
+@keyframes hero-settle {
+  from {
+    transform: scale(1.08);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+
+@keyframes rule-draw {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  .hero-settle {
+    animation: hero-settle 2.4s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  @supports (animation-timeline: view()) {
+    .rule-draw {
+      transform-origin: left;
+      animation: rule-draw linear both;
+      animation-timeline: view();
+      animation-range: entry 20% cover 30%;
+    }
   }
 }
 

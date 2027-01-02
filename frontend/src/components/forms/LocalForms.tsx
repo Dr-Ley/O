@@ -4,6 +4,7 @@ import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { Field } from "@/components/booking/BookingEnquiryPanel";
+import { EnquiryConsentFields } from "@/components/forms/EnquiryConsentFields";
 import {
   contactSchema,
   partnershipSchema,
@@ -13,13 +14,20 @@ import {
   type VehicleEnquiryValues,
 } from "@/lib/validations";
 import { sampleRoutes } from "@/data/vehicles";
+import { enquiryMeta } from "@/lib/enquiry";
 import { sendEnquiry } from "@/lib/forms";
+
+const consentDefaults = {
+  privacyAccepted: false,
+  marketingConsent: false,
+  whatsappConsent: false,
+  website: "",
+};
 
 function SavedNote({ title, text }: { title: string; text: string }) {
   return (
     <div className="rounded-xl border border-sand bg-white p-6" data-testid="form-confirmation">
-      <p className="text-xs tracking-[0.18em] text-gold uppercase">Request sent</p>
-      <h2 className="mt-2 font-display text-4xl">{title}</h2>
+      <h2 className="text-3xl font-extrabold tracking-tight">{title}</h2>
       <p className="mt-3 leading-relaxed text-charcoal/75">{text}</p>
     </div>
   );
@@ -27,16 +35,17 @@ function SavedNote({ title, text }: { title: string; text: string }) {
 
 export function ContactForm() {
   const [done, setDone] = useState(false);
+  const [reference, setReference] = useState("");
   const [error, setError] = useState("");
   const form = useForm<ContactValues>({
     resolver: zodResolver(contactSchema),
-    defaultValues: { name: "", email: "", phone: "", country: "", message: "" },
+    defaultValues: { name: "", email: "", phone: "", country: "", message: "", ...consentDefaults },
   });
   if (done) {
     return (
       <SavedNote
         title="Message sent"
-        text="Your note is with African Home Adventure Safaris. We will reply by email."
+        text={`Your note is with African Home Adventure Safaris.${reference ? ` Reference ${reference}.` : ""} We will reply by email.`}
       />
     );
   }
@@ -47,7 +56,8 @@ export function ContactForm() {
       onSubmit={form.handleSubmit(async (values) => {
         setError("");
         try {
-          await sendEnquiry("contact", values);
+          const result = await sendEnquiry("contact", { ...values, ...enquiryMeta() });
+          setReference(result.reference ?? "");
           setDone(true);
         } catch (reason) {
           setError(reason instanceof Error ? reason.message : "The message could not be sent.");
@@ -69,6 +79,7 @@ export function ContactForm() {
       <Field label="How can we help?" error={form.formState.errors.message?.message}>
         <textarea className="textarea textarea-bordered w-full" rows={5} {...form.register("message")} />
       </Field>
+      <EnquiryConsentFields register={form.register} privacyError={form.formState.errors.privacyAccepted?.message} />
       {error ? <p className="text-sm text-error">{error}</p> : null}
       <button type="submit" className="btn btn-primary rounded-full border-0" disabled={form.formState.isSubmitting}>
         Send message
@@ -82,7 +93,17 @@ export function VehicleEnquiryForm() {
   const [error, setError] = useState("");
   const form = useForm<VehicleEnquiryValues>({
     resolver: zodResolver(vehicleEnquirySchema),
-    defaultValues: { name: "", email: "", phone: "", country: "", route: sampleRoutes[0].from + " to " + sampleRoutes[0].to, customRoute: "", dates: "", message: "" },
+    defaultValues: {
+      name: "",
+      email: "",
+      phone: "",
+      country: "",
+      route: sampleRoutes[0].from + " to " + sampleRoutes[0].to,
+      customRoute: "",
+      dates: "",
+      message: "",
+      ...consentDefaults,
+    },
   });
   const route = form.watch("route");
   if (done) {
@@ -104,6 +125,7 @@ export function VehicleEnquiryForm() {
           const { customRoute, ...rest } = values;
           await sendEnquiry("vehicle", {
             ...rest,
+            ...enquiryMeta(),
             route: values.route === "Other" ? customRoute : values.route,
           });
           setDone(true);
@@ -143,6 +165,7 @@ export function VehicleEnquiryForm() {
       <Field label="What do you need the vehicle for?" error={form.formState.errors.message?.message}>
         <textarea className="textarea textarea-bordered w-full" rows={4} {...form.register("message")} />
       </Field>
+      <EnquiryConsentFields register={form.register} privacyError={form.formState.errors.privacyAccepted?.message} />
       {error ? <p className="text-sm text-error">{error}</p> : null}
       <button type="submit" className="btn btn-primary rounded-full border-0" disabled={form.formState.isSubmitting}>
         Request a Safari Vehicle Quote
@@ -156,7 +179,7 @@ export function PartnershipForm() {
   const [error, setError] = useState("");
   const form = useForm<PartnershipValues>({
     resolver: zodResolver(partnershipSchema),
-    defaultValues: { name: "", company: "", email: "", phone: "", country: "", message: "" },
+    defaultValues: { name: "", company: "", email: "", phone: "", country: "", message: "", ...consentDefaults },
   });
   if (done) {
     return (
@@ -173,7 +196,7 @@ export function PartnershipForm() {
       onSubmit={form.handleSubmit(async (values) => {
         setError("");
         try {
-          await sendEnquiry("partnership", values);
+          await sendEnquiry("partnership", { ...values, ...enquiryMeta() });
           setDone(true);
         } catch (reason) {
           setError(reason instanceof Error ? reason.message : "The note could not be sent.");
@@ -198,6 +221,7 @@ export function PartnershipForm() {
       <Field label="Ground-handling request" error={form.formState.errors.message?.message}>
         <textarea className="textarea textarea-bordered w-full" rows={5} {...form.register("message")} />
       </Field>
+      <EnquiryConsentFields register={form.register} privacyError={form.formState.errors.privacyAccepted?.message} />
       {error ? <p className="text-sm text-error">{error}</p> : null}
       <button type="submit" className="btn btn-primary rounded-full border-0" disabled={form.formState.isSubmitting}>
         Discuss a Safari Partnership

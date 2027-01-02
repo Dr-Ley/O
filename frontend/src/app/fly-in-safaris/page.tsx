@@ -21,7 +21,7 @@ export const metadata = pageMeta({
 });
 
 export default async function FlyInPage() {
-  const sample = await loadPackage("kenya-fly-in-safari");
+  const sample = await loadPackage("3-day-maasai-mara-fly-in-safari");
   const faq = {
     "@context": "https://schema.org",
     "@type": "FAQPage",
@@ -36,7 +36,6 @@ export default async function FlyInPage() {
     <>
       <JsonLd data={faq} />
       <PageHero
-        eyebrow="Fly-in safaris"
         title="Skip the road. Keep the game drive."
         text="Light aircraft from Nairobi Wilson to a park airstrip, then a vehicle and driver-guide for the actual safari."
         image="/images/safari/aircraft.jpg"
@@ -58,21 +57,20 @@ export default async function FlyInPage() {
             ["Still on the ground", "Game drives, picnics and the guide all happen in a 4x4 after you land. Flying does not replace that."],
           ].map(([title, text]) => (
             <article key={title} className="rounded-xl bg-white p-5">
-              <h2 className="font-display text-2xl">{title}</h2>
+              <h2 className="text-xl font-extrabold tracking-tight">{title}</h2>
               <p className="mt-2 text-sm leading-relaxed text-charcoal/75">{text}</p>
             </article>
           ))}
         </section>
         <FlightsMonthSection />
         <section className="grid gap-8 lg:grid-cols-2 lg:items-start" aria-labelledby="safari-flight-costs">
-          <div>
+          <div className="min-w-0">
             <SectionHeading
-              eyebrow="Budget planning"
               title="Typical round-trip flight costs to Kenya for a safari"
               description="These ranges are in US dollars and move with the season, the airline, and how far ahead you book. Book 3–6 months ahead for the best rates, especially in peak safari season from July to October. We can line the flights up with your Maasai Mara or Amboseli dates."
             />
           </div>
-          <div>
+          <div className="min-w-0">
             <h3 id="safari-flight-costs" className="sr-only">
               Flight costs to Nairobi for a Kenya safari
             </h3>
@@ -87,7 +85,7 @@ export default async function FlyInPage() {
         </section>
         {sample ? (
           <section>
-            <SectionHeading title="An example week" description="Mara and Amboseli by air. Indicative only." />
+            <SectionHeading title="An example fly-in itinerary" description="A short Mara fly-in outline. Indicative only." />
             <div className="mt-6">
               <ItineraryTimeline days={sample.itinerary} />
             </div>

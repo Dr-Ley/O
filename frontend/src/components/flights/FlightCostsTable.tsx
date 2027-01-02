@@ -18,7 +18,7 @@ export const flightCostRows: FlightCostRow[] = [
 
 export function FlightCostsTable({ rows = flightCostRows }: { rows?: FlightCostRow[] }) {
   return (
-    <div className="overflow-x-auto rounded-xl border border-sand bg-white">
+    <div className="min-w-0 max-w-full overflow-x-auto rounded-xl border border-sand bg-white">
       <table className="w-full min-w-[36rem] text-left text-sm">
         <caption className="sr-only">
           Typical round-trip flight costs to Kenya for a safari, in US dollars

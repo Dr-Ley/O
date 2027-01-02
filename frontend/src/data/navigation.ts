@@ -3,11 +3,12 @@ import type { NavGroup, NavLink } from "@/types";
 export const destinationLinks: NavLink[] = [
   { label: "All destinations", href: "/destinations" },
   { label: "Maasai Mara", href: "/maasai-mara" },
-  { label: "Amboseli", href: "/safaris?destination=Amboseli" },
-  { label: "Lake Nakuru", href: "/safaris?destination=Lake%20Nakuru" },
-  { label: "Diani Beach", href: "/safaris?destination=Diani%20Beach" },
-  { label: "Serengeti", href: "/safaris?destination=Serengeti" },
-  { label: "Ngorongoro", href: "/safaris?destination=Ngorongoro%20Crater" },
+  { label: "Amboseli", href: "/destinations/amboseli" },
+  { label: "Lake Nakuru", href: "/destinations/lake-nakuru" },
+  { label: "Diani Beach", href: "/destinations/diani" },
+  { label: "Serengeti", href: "/destinations/serengeti" },
+  { label: "Ngorongoro", href: "/destinations/ngorongoro" },
+  { label: "Partner stays", href: "/accommodations" },
 ];
 
 export const experienceLinks: NavLink[] = [
@@ -17,6 +18,8 @@ export const experienceLinks: NavLink[] = [
   { label: "Fly-in safaris", href: "/fly-in-safaris" },
   { label: "Photography safaris", href: "/photography-safaris" },
   { label: "Luxury & budget", href: "/luxury-budget-safaris" },
+  { label: "Honeymoon safaris", href: "/honeymoon-safaris" },
+  { label: "Balloon safaris", href: "/balloon-safaris" },
   { label: "Plan a custom safari", href: "/plan-safari" },
 ];
 
@@ -35,6 +38,8 @@ export const footerExperienceLinks: NavLink[] = [
   { label: "Photography Safaris", href: "/photography-safaris" },
   { label: "Luxury & Budget", href: "/luxury-budget-safaris" },
   { label: "Kenya & Tanzania", href: "/safaris?type=Combined" },
+  { label: "Partner stays", href: "/accommodations" },
+  { label: "Travel information", href: "/travel-information" },
   { label: "Vehicle Hire", href: "/vehicle-hire" },
   { label: "Volunteering", href: "https://www.kvcdp.org/index.html" },
 ];
@@ -43,6 +48,7 @@ export const primaryNav: Array<NavGroup | NavLink> = [
   { label: "Destinations", href: "/destinations", links: destinationLinks },
   { label: "Safaris", href: "/safaris", links: experienceLinks },
   { label: "Vehicle Hire", href: "/vehicle-hire" },
+  { label: "Accommodations", href: "/accommodations" },
   { label: "About Us", href: "/about" },
   { label: "Contact", href: "/contact" },
 ];

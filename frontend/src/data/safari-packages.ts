@@ -31,7 +31,7 @@ const imagePaths = [
   "/images/safari/migration.jpg",
   "/images/wildlife/lion.jpg",
   "/images/destinations/zanzibar.jpg",
-  "/images/destinations/serengetiEntrace.png",
+  "/images/destinations/serengetiEntrance.png",
 ] as const;
 
 const [

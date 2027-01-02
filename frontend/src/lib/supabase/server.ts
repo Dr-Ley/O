@@ -36,7 +36,12 @@ export function adminErrorResponse(error: unknown) {
       { status: error.status },
     );
   }
-  const message = error instanceof Error ? error.message : "Something went wrong.";
+  const raw = error instanceof Error ? error.message : "Something went wrong.";
+  const cause = error instanceof Error && error.cause instanceof Error ? error.cause.message : "";
+  const unreachable = /fetch failed|ENOTFOUND|ECONNREFUSED|network/i.test(`${raw} ${cause}`);
+  const message = unreachable
+    ? "The admin service could not reach Supabase. Check NEXT_PUBLIC_SUPABASE_URL in .env.local and restart the server."
+    : raw;
   return NextResponse.json({ message }, { status: 500 });
 }
 

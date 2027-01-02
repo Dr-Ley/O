@@ -7,17 +7,21 @@ export function pageMeta({
   path,
   image = "/images/logo/AHA_logo.png",
   absolute = false,
+  keywords,
 }: {
   title: string;
   description: string;
   path: string;
   image?: string;
   absolute?: boolean;
+  keywords?: string[];
 }): Metadata {
   const url = `${SITE.domain}${path}`;
   return {
     title: absolute ? { absolute: title } : title,
     description,
+    keywords,
+    robots: { index: true, follow: true, googleBot: { index: true, follow: true } },
     alternates: { canonical: url },
     openGraph: {
       title,

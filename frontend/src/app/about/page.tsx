@@ -14,9 +14,8 @@ export const metadata = pageMeta({
 
 export default function AboutPage() {
   return (
-    <>
+    <div className="bg-white">
       <PageHero
-        eyebrow={`Nairobi · since ${SITE.founded}`}
         title="A Kenyan desk for private safaris."
         text="African Home Adventure Safaris plans Kenya and Tanzania journeys for people who want their own vehicle, their own dates and a ground team that is already in the country."
         image="/images/wildlife/leo.jpg"
@@ -35,8 +34,8 @@ export default function AboutPage() {
             ["Driver-guides", "Professionals assigned to a departure. We introduce the guide when the safari is confirmed, rather than inventing a roster here."],
             ["Ground operations", "Park tickets, camp holds, flight manifests and the phone that rings when a landing time changes."],
           ].map(([title, text]) => (
-            <article key={title} className="rounded-xl bg-white p-5">
-              <h2 className="font-display text-3xl">{title}</h2>
+            <article key={title} className="rounded-2xl bg-charcoal/5 p-5">
+              <h2 className="text-2xl font-extrabold tracking-tight">{title}</h2>
               <p className="mt-3 text-sm leading-relaxed text-charcoal/75">{text}</p>
             </article>
           ))}
@@ -69,12 +68,12 @@ export default function AboutPage() {
           </p>
         </section>
         <section className="rounded-2xl bg-forest p-8 text-cream">
-          <h2 className="font-display text-4xl">Talk to the desk</h2>
+          <h2 className="text-3xl font-extrabold tracking-tight">Talk to the desk</h2>
           <p className="mt-3">{SITE.location}</p>
           <p>{SITE.email}</p>
           <p>{SITE.phoneDisplay}</p>
         </section>
       </Container>
-    </>
+    </div>
   );
 }

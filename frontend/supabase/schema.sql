@@ -245,3 +245,17 @@ grant execute on function public.admin_sign_out(text) to anon, authenticated;
 grant execute on function public.admin_session_valid(text) to anon, authenticated;
 grant execute on function public.safari_upsert(text, jsonb, integer) to anon, authenticated;
 grant execute on function public.safari_delete(text, text) to anon, authenticated;
+
+-- Public stay index: slug and status only, including disabled stays.
+create or replace function public.public_stay_index()
+returns table (slug text, status text)
+language sql
+security definer
+set search_path = public
+as $$
+  select accommodation_partners.slug, accommodation_partners.status
+  from public.accommodation_partners;
+$$;
+
+revoke all on function public.public_stay_index() from public;
+grant execute on function public.public_stay_index() to anon, authenticated;

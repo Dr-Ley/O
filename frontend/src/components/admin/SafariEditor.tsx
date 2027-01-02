@@ -4,14 +4,14 @@ import type { ReactNode } from "react";
 import { RouteMap } from "@/components/maps/RouteMap";
 import { EditableMedia } from "@/components/admin/EditableMedia";
 import { EditableChoice, EditableText } from "@/components/admin/EditableText";
-import { accommodations, categories, groupStyles, safariTypes } from "@/lib/admin/package";
+import { accommodations, categories, groupStyles, safariStatuses, safariTypes } from "@/lib/admin/package";
 import { coverImage } from "@/lib/utils";
 import type { ItineraryDay, SafariPackage } from "@/types";
 
 function Fact({ label, children }: { label: string; children: ReactNode }) {
   return (
     <div className="rounded-xl bg-white p-4">
-      <p className="text-xs tracking-wide text-gold uppercase">{label}</p>
+      <p className="text-sm font-bold">{label}</p>
       <div className="mt-1">{children}</div>
     </div>
   );
@@ -101,7 +101,7 @@ export function SafariEditor({
             <div className="mt-2 text-sm text-charcoal/70">
               <EditableText value={value.summary} onChange={(summary) => update({ summary })} />
             </div>
-            <div className="mt-2 text-xs tracking-wide text-olive uppercase">
+            <div className="mt-2 text-sm text-olive">
               <EditableChoice
                 value={value.accommodation}
                 options={accommodations}
@@ -111,7 +111,7 @@ export function SafariEditor({
             <div className="mt-5 border-t border-sand pt-4">
               <div className="flex items-end justify-between gap-3">
                 <div>
-                  <p className="text-[11px] tracking-wide text-charcoal/50 uppercase">Price</p>
+                  <p className="text-sm font-bold">Price</p>
                   <EditableText
                     value={value.price?.trim() || "On request"}
                     onChange={(price) => update({ price })}
@@ -178,7 +178,7 @@ export function SafariEditor({
         <EditableText
           value={value.countryLabel}
           onChange={(countryLabel) => update({ countryLabel })}
-          className="text-xs tracking-[0.2em] text-gold uppercase"
+          className="text-sm font-bold text-forest"
         />
         <div className="mt-2">
           <EditableText value={value.title} onChange={(title) => update({ title })} className="font-display text-5xl" />
@@ -211,6 +211,22 @@ export function SafariEditor({
               value={value.groupStyle}
               options={groupStyles}
               onChange={(groupStyle) => update({ groupStyle: groupStyle as SafariPackage["groupStyle"] })}
+            />
+          </Fact>
+          <Fact label="Visible on the website">
+            <button
+              type="button"
+              className="text-sm font-medium text-forest"
+              onClick={() => update({ status: (value.status ?? "active") === "draft" || value.status === "archived" ? "active" : "draft" })}
+            >
+              {(value.status ?? "active") === "draft" || value.status === "archived" ? "Disabled" : "Enabled"}
+            </button>
+          </Fact>
+          <Fact label="Status">
+            <EditableChoice
+              value={value.status ?? "active"}
+              options={safariStatuses}
+              onChange={(status) => update({ status: status as SafariPackage["status"] })}
             />
           </Fact>
           <Fact label="Category">
@@ -281,7 +297,7 @@ export function SafariEditor({
               </div>
               <div>
                 <div className="flex items-start justify-between gap-3">
-                  <p className="text-xs tracking-[0.18em] text-gold uppercase">Day {index + 1}</p>
+                  <p className="text-sm font-bold">Day {index + 1}</p>
                   {value.itinerary.length > 1 ? (
                     <button type="button" className="text-sm text-charcoal/60 underline" onClick={() => update({ itinerary: value.itinerary.filter((_, dayIndex) => dayIndex !== index) })}>
                       Delete day

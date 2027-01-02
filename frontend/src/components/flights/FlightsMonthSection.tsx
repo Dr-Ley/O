@@ -63,7 +63,6 @@ export function FlightsMonthSection() {
   return (
     <section>
       <SectionHeading
-        eyebrow="Flights to Nairobi"
         title="Kenya safari flight prices by month"
         description="Round-trip flights to Nairobi for a Maasai Mara or Amboseli fly-in safari change with the month. Pick your travel month, then book a safari or enquire about flights to Wilson Airport."
       />
@@ -88,9 +87,9 @@ export function FlightsMonthSection() {
         })}
       </div>
       <div className="mt-6 max-w-2xl rounded-xl bg-white p-6">
-        <h3 className="font-display text-3xl text-charcoal">{selectedMonth} flights to Kenya</h3>
+        <h3 className="text-2xl font-extrabold tracking-tight text-charcoal">{selectedMonth} flights to Kenya</h3>
         <p className="mt-2 leading-relaxed text-charcoal/75">{data.tip}</p>
-        <p className="mt-4 text-sm font-medium tracking-wide text-forest uppercase">
+        <p className="mt-4 text-sm font-bold text-forest">
           Expected flight prices: {data.prices}
         </p>
       </div>

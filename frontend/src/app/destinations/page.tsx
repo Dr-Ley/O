@@ -1,11 +1,8 @@
-import { Suspense } from "react";
 import { DestinationExplorer } from "@/components/destinations/DestinationExplorer";
+import { SeasonPlanner } from "@/components/destinations/SeasonPlanner";
 import { SafariPackageCard } from "@/components/safari/SafariPackageCard";
-import { Breadcrumbs } from "@/components/shared/Breadcrumbs";
-import { Container } from "@/components/shared/Container";
-import { PageHero } from "@/components/shared/PageHero";
-import { SectionHeading } from "@/components/shared/SectionHeading";
-import { destinationsWithTours } from "@/data/destinations";
+import { CatalogHero, catalogFontClass } from "@/components/shared/CatalogHero";
+import { loadDestinationCatalog } from "@/lib/destinations/catalog";
 import { loadSafariCatalog } from "@/lib/safari/catalog";
 import { pageMeta } from "@/lib/metadata";
 
@@ -14,47 +11,45 @@ export const metadata = pageMeta({
   description:
     "Explore Maasai Mara, Amboseli, Lake Nakuru, Diani Beach, Serengeti and Ngorongoro — the destinations our safari itineraries visit.",
   path: "/destinations",
+  keywords: ["Kenya safari destinations", "Tanzania safari parks", "Maasai Mara", "Serengeti", "Diani Beach"],
 });
+
+const FEATURED_SLUGS: string[] = [];
 
 export default async function DestinationsPage() {
   const packages = await loadSafariCatalog();
+  const destinations = await loadDestinationCatalog();
+  const chosen = FEATURED_SLUGS.flatMap((slug) => packages.find((item) => item.slug === slug) ?? []);
+  const featured = [...new Set([...chosen, ...packages])].slice(0, 4);
+  const seasonal = destinations.map(({ id, name, slug, country, bestTravelPeriod, wildlife }) => ({
+    id, name, slug, country, bestTravelPeriod, wildlife,
+  }));
+
   return (
-    <>
-      <PageHero
-        eyebrow="Kenya & Tanzania"
-        title="Where the safari takes you."
-        text="The parks and coasts our itineraries actually visit — reserves, a crater and the Indian Ocean."
+    <div className={`${catalogFontClass()} bg-white`}>
+      <CatalogHero
+        title="Where the safari takes you"
+        text="The parks and coasts our itineraries actually visit — From reserves, craters and mountains to the Indian Ocean beaches."
         image="/images/wildlife/zebras.png"
-        alt="Sunset over the Maasai Mara"
+        alt="Zebras in the wild"
       />
-      <Container className="py-10">
-        <Breadcrumbs items={[{ label: "Home", href: "/" }, { label: "Destinations" }]} />
-        <div className="mt-8">
-          <Suspense fallback={<p>Loading destinations…</p>}>
-            <DestinationExplorer packages={packages} />
-          </Suspense>
+      <DestinationExplorer destinations={destinations} />
+      <section className="mx-auto max-w-7xl px-4 pb-10 md:px-6">
+        <h2 className="text-2xl font-extrabold tracking-tight md:text-[32px]">When would you like to go?</h2>
+        <p className="mt-2 text-sm text-charcoal/60">Pick a month to see which destinations list it as a good time. Seasons are planning windows, not guarantees of a sighting.</p>
+        <div className="mt-6">
+          <SeasonPlanner destinations={seasonal} />
         </div>
-        <section className="mt-16">
-          <SectionHeading title="Best time, in brief" description="Seasons move the wildlife. These are planning windows, not guarantees of a particular sighting." />
-          <div className="mt-6 grid gap-4 md:grid-cols-2">
-            {destinationsWithTours(packages).map((destination) => (
-              <article key={destination.id} className="rounded-xl border border-sand bg-white p-5">
-                <h2 className="font-display text-2xl">{destination.name}</h2>
-                <p className="mt-2 text-sm leading-relaxed text-charcoal/75">{destination.bestTravelPeriod}</p>
-                <p className="mt-3 text-sm text-gold">{destination.wildlife.slice(0, 4).join(" · ")}</p>
-              </article>
-            ))}
-          </div>
-        </section>
-        <section className="mt-16">
-          <SectionHeading title="Related safari packages" description="Indicative outlines that use these destinations. Every one is quoted to your dates." />
-          <div className="mt-8 grid gap-5 lg:grid-cols-3">
-            {packages.slice(0, 3).map((item) => (
-              <SafariPackageCard key={item.id} safariPackage={item} />
-            ))}
-          </div>
-        </section>
-      </Container>
-    </>
+      </section>
+      <section className="mx-auto max-w-7xl px-4 pb-16 md:px-6">
+        <h2 className="text-2xl font-extrabold tracking-tight md:text-[32px]">Related safari packages</h2>
+        <p className="mt-2 text-sm text-charcoal/60">Indicative outlines that use these destinations. Every one is quoted to your dates.</p>
+        <div className="mt-6 grid grid-cols-2 gap-x-3 gap-y-8 md:grid-cols-3 lg:grid-cols-4">
+          {featured.map((item) => (
+            <SafariPackageCard key={item.id} safariPackage={item} />
+          ))}
+        </div>
+      </section>
+    </div>
   );
 }

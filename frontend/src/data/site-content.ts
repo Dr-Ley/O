@@ -95,6 +95,9 @@ export const plannerDestinations = [
   "Ngorongoro",
   "Diani Beach",
   "Zanzibar",
+  "Lake Naivasha",
+  "Kilimanjaro",
+  "Mount Kenya",
 ];
 
 export const plannerStyles = ["Private", "Group", "Photography", "Family", "Honeymoon"];
